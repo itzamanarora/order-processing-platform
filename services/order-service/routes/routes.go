@@ -9,4 +9,6 @@ import (
 func RegisterRoutes(router *gin.Engine) {
 
 	router.GET("/health", controller.HealthController)
+
+	router.POST("/order", controller.CreateOrderController)
 }

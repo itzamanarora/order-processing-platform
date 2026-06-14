@@ -1,13 +1,11 @@
 package utils
 
 import (
-	"net/http"
-
 	"github.com/gin-gonic/gin"
 )
 
-func Success(ctx *gin.Context, data any) {
-	ctx.JSON(http.StatusOK, gin.H{
+func Success(ctx *gin.Context, code int, data any) {
+	ctx.JSON(code, gin.H{
 		"success": "true",
 		"data":    data,
 	})

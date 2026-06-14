@@ -13,7 +13,7 @@ func (e *AppError) Error() string {
 	return e.Message
 }
 
-func NewError(msg string, code int, interalErr error) *AppError {
+func NewError(code int, msg string, interalErr error) *AppError {
 	return &AppError{
 		Message:       msg,
 		InternalError: interalErr,
