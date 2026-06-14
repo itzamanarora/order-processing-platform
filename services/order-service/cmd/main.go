@@ -2,6 +2,7 @@ package main
 
 import (
 	"Order-Service/config"
+	"Order-Service/models"
 	"Order-Service/routes"
 	"log/slog"
 	"os"
@@ -26,11 +27,16 @@ func main() {
 		)
 		os.Exit(1)
 	}
-
 	slog.Info("Database Connected")
 
-	router := gin.Default()
+	if err := config.DB.AutoMigrate(&models.Order{}); err != nil {
+		slog.Error(
+			"Error in DB migration",
+			"error", err,
+		)
+	}
 
+	router := gin.Default()
 	routes.RegisterRoutes(router)
 
 	serverPort := ":" + cfg.AppPort
